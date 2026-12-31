@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.verify-work/
+screenshots/
+samples/*.mp4
+samples/*.wav
+samples/*.mov
+models/
+.DS_Store
+*.log
+.env
+.env.*
+.cache/
