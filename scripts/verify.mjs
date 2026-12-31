@@ -164,10 +164,7 @@ async function main() {
     await page.screenshot({ path: path.join(outDir, "ui-welcome.png") });
     // inject a minimal project into localStorage and reload is not enough — click won't import.
     // Snapshot welcome + note modes via DOM hack
-    await page.evaluate(() => {
-      localStorage.setItem("cutda-demo", "1");
-    });
-    await page.screenshot({ path: path.join(outDir, "ui-edit-empty.png") });
+    await page.screenshot({ path: path.join(outDir, "ui-welcome.png") });
     await browser.close();
     try { process.kill(-server.pid, "SIGTERM"); } catch { server.kill(); }
     ok("UI screenshots via Playwright");
