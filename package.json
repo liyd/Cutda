@@ -1,0 +1,73 @@
+{
+  "name": "cutda",
+  "productName": "cutda",
+  "version": "0.1.0",
+  "description": "咔嗒 —— 剪辑 · 放映 · 审片一体的本机工作台",
+  "main": "dist-electron/main.js",
+  "author": "liyd",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "node scripts/dev.mjs",
+    "build": "tsc -p tsconfig.node.json && vite build && node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "start": "electron .",
+    "pack:mac": "node scripts/pack-mac.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:ui": "node scripts/verify-ui.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "^1.12.15",
+    "uuid": "^11.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.0.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.1",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  },
+  "build": {
+    "appId": "com.liyd.cutda",
+    "productName": "cutda",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "node_modules/sherpa-onnx-node/**/*",
+      "node_modules/sherpa-onnx-darwin-*/**/*",
+      "node_modules/sherpa-onnx-linux-*/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/sherpa-onnx-node/**/*",
+      "node_modules/sherpa-onnx-*/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.video",
+      "target": ["dir", "zip"],
+      "identity": null,
+      "artifactName": "cutda-${version}-${arch}.${ext}"
+    },
+    "extraResources": []
+  },
+  "allowScripts": {
+    "electron@35.7.5": true,
+    "esbuild@0.25.12": true
+  }
+}
